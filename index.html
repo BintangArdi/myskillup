@@ -1,0 +1,316 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MySkillUP</title><meta name="theme-color" content="#2f3192"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>body{margin:0}</style></head><body>
+<title>MySkillUP</title>
+<meta name="claude:search" content="MySkillUP adalah aplikasi mobile pemetaan keterampilan mahasiswa. Pengguna menilai diri pada lima kategori, melihat spider chart, meminta masukan teman, menjalankan langkah latihan, dan memantau progres.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<style>
+/* layout: satu kolom selebar HP, isi bergulir, navigasi bawah tetap */
+:root{--bg:#f3f3fb;--card:#fff;--fg:#17183a;--mute:#5d5f80;--line:#dedff0;--brand:#2f3192;--on:#fff;--sun:#ffe01b;--sunink:#17183a;--s1:#3b3db8;--s2:#d95f02;--f:'Plus Jakarta Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10111f;--card:#1b1c33;--fg:#eeeefc;--mute:#a7a9ca;--line:#31335a;--brand:#8f91ff;--on:#10111f;--s1:#7d7ff0;--s2:#d9701f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10111f;--card:#1b1c33;--fg:#eeeefc;--mute:#a7a9ca;--line:#31335a;--brand:#8f91ff;--on:#10111f;--s1:#7d7ff0;--s2:#d9701f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f)}
+main{max-width:440px;margin:0 auto;padding-block:16px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+h1{font-size:24px;line-height:1.2;margin:4px 0;font-weight:800;text-wrap:balance}
+h2{font-size:16px;margin:0 0 8px}
+p{margin:0}.mute{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.hero{background:#2f3192;color:#fff;border:0}.hero .mute{color:#dcdcff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+.btn{background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:10px 16px;font-weight:700;width:100%}
+.btn.sun{background:var(--sun);color:var(--sunink)}
+.btn.ghost{background:none;color:inherit;border:1.5px solid currentColor}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.opt[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--s1);border-radius:9px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.check input{width:20px;min-height:20px;height:20px;flex:none;accent-color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:6px 2px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+svg{display:block;width:100%;height:auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav button{flex:1;max-width:200px;background:none;border:0;font-size:14px;color:var(--mute);border-radius:10px}
+.sub{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.sub button{flex:1;min-width:0;background:none;border:0;border-radius:10px;font-size:13px;color:var(--mute)}
+.sub button[aria-current=page]{background:var(--brand);color:var(--on);font-weight:800}
+nav button[aria-current=page]{background:var(--sun);color:var(--sunink);font-weight:800}
+.seg{display:flex;gap:6px;margin:6px 0 12px}.seg button{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px}.seg button[aria-pressed=true]{background:var(--brand);color:var(--on);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--brand)}
+.burger{width:44px;height:44px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:20px;color:var(--fg)}
+.chip{display:inline-block;background:var(--sun);color:var(--sunink);border:0;border-radius:99px;padding:2px 12px;font-weight:800;font-size:13px}
+button.chip{min-height:32px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{font-weight:700;cursor:pointer}details p{margin-top:6px}
+[hidden]{display:none!important}
+#tut{position:fixed;inset:0;background:rgba(10,10,30,.65);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:20}
+#tut>div{width:100%;max-width:408px;display:flex;flex-direction:column;gap:10px}
+.vh{position:absolute;opacity:0;width:1px;height:1px}label.opt:focus-within{outline:3px solid var(--s2)}
+.mini{flex:1;min-height:40px;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:13px;padding:0 10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mini:focus-within,.btn.up:focus-within{outline:3px solid var(--s2)}.acts{display:flex;gap:6px;margin-top:8px}.btn.up{display:block;text-align:center;cursor:pointer}
+#view{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}#view .mini{flex:none}#doc img,#doc canvas{display:block;width:100%;height:auto;margin-bottom:8px}
+/* gaya Figma */
+h1{font-size:26px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--fg)}
+.logo svg{width:32px;height:32px;flex:none}
+.eye{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.hero .eye{color:#ffe01b}
+.link{background:none;border:0;padding:0;min-height:32px;color:var(--brand);font-weight:700;align-self:flex-start}
+.crumb{font-size:12px;font-weight:700;color:var(--brand)}.crumb u{text-underline-offset:3px}
+.opt.radio{display:flex;gap:10px;align-items:center;font-size:14px}
+.radio i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--mute);flex:none}
+.radio[aria-pressed=true]{background:color-mix(in srgb,var(--brand) 10%,var(--card));box-shadow:none}
+.radio[aria-pressed=true] i{border-color:var(--brand);background:radial-gradient(var(--brand) 3.5px,transparent 4px)}
+.segs{display:flex;gap:6px;margin-top:8px}.segs i{flex:1;height:4px;border-radius:9px;background:var(--line)}.segs i.on{background:var(--brand)}
+.tint{background:color-mix(in srgb,var(--brand) 10%,var(--card));border:0}
+.cat{display:flex;align-items:center;gap:12px;min-height:56px}
+.num{background:color-mix(in srgb,var(--brand) 10%,var(--card));color:var(--brand);border-radius:8px;padding:4px 8px;font-size:12px;font-weight:800;flex:none}
+.pill{background:#ffe01b;color:#17183a;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pri{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.up-green{color:#1d7a46;font-weight:800}:root[data-theme=dark] .up-green{color:#62d394}
+th{background:color-mix(in srgb,var(--brand) 8%,var(--card))}
+.danger{color:#b3263a;text-align:center;font-weight:700}:root[data-theme=dark] .danger,:root[data-theme=dark] .mini.del{color:#ff8b9b}
+.mini.del{color:#b3263a;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .danger,:root:not([data-theme=light]) .mini.del{color:#ff8b9b}:root:not([data-theme=light]) .up-green{color:#62d394}}
+nav{border-radius:20px 20px 0 0}
+nav button{display:flex;align-items:center;justify-content:center;gap:8px}nav svg{width:18px;height:18px}
+details summary{display:flex;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:'⌄';color:var(--mute)}details[open] summary::after{content:'⌃'}
+details:first-of-type{border-top:0}
+#tut{background:#20226b;align-items:flex-start;overflow:auto;padding:16px}
+#tut>div{margin:auto 0}#tut .logo>svg rect{fill:#ffe01b}#tut .logo>svg path{stroke:#2f3192}
+.banner{background:#2f3192;color:#fff;border-radius:16px;padding:16px}
+.banner .eye{color:#ffe01b;font-size:13px}.banner h1{margin:4px 0}
+.art{max-width:180px;margin:0 auto}
+.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);display:flex;flex-direction:column;gap:12px;margin-top:-16px;padding-block:16px 8px}
+.stick .sub{position:static}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+</style>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="tut" role="dialog" aria-modal="true" aria-labelledby="tt" hidden></div>
+<div id="view" role="dialog" aria-modal="true" aria-label="Lihat bukti" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const CAT=['Technical Skill','Life Skill','Language','Portofolio','Experience'];
+const Q=[
+[['Menggunakan alat atau software sesuai jurusan',['Belum pernah','Bisa dengan panduan','Bisa mandiri','Bisa mengajari teman']],
+ ['Menyelesaikan masalah teknis',['Langsung minta bantuan','Coba cari solusi, sering buntu','Biasanya selesai sendiri','Sering membantu orang lain']],
+ ['Menerapkan teori pada tugas atau proyek nyata',['Belum pernah','Pernah 1 kali','Beberapa kali','Rutin, hasilnya dipakai orang']]],
+[['Komunikasi: menyampaikan pendapat di kelompok',['Hampir selalu diam','Bicara jika ditanya','Aktif menyampaikan','Mampu memimpin diskusi']],
+ ['Kerja sama dalam tim',['Lebih sering bekerja sendiri','Mengerjakan bagian sendiri saja','Membantu anggota lain','Mengatur pembagian dan konflik']],
+ ['Mengatur diri dan waktu',['Sering lewat tenggat','Sering mepet tenggat','Umumnya tepat waktu','Punya jadwal dan konsisten']]],
+[['Membaca materi berbahasa asing',['Sulit memahami','Paham dengan penerjemah','Paham garis besarnya','Lancar tanpa bantuan']],
+ ['Berbicara dalam bahasa asing',['Belum berani','Kalimat sederhana','Bisa bercakap sehari-hari','Bisa presentasi']],
+ ['Menulis dalam bahasa asing',['Belum pernah','Pesan singkat','Paragraf atau email','Esai atau laporan']]],
+[['Jumlah karya atau proyek yang bisa ditunjukkan',['Belum ada','1 karya','2–3 karya','4 atau lebih']],
+ ['Dokumentasi karya',['Tidak disimpan','Tersimpan tapi berantakan','Rapi dalam satu folder','Sudah ditampilkan online']],
+ ['Menjelaskan peran dan hasil karya',['Belum bisa','Sebatas judulnya','Bisa menjelaskan peran','Bisa menunjukkan dampaknya']]],
+[['Organisasi atau kepanitiaan',['Belum pernah','Pernah jadi anggota','Aktif lebih dari 1 kegiatan','Pernah jadi pengurus inti']],
+ ['Magang, kerja, atau proyek lapangan',['Belum pernah','Pernah observasi atau singkat','1 kali magang atau proyek','2 kali atau lebih']],
+ ['Lomba, pelatihan, atau relawan',['Belum pernah','1 kali','2–3 kali','4 kali atau lebih']]]];
+const STEP=[
+['Pilih 1 software utama jurusanmu dan selesaikan 1 tutorial dasar','Buat 1 latihan kecil tanpa melihat tutorial','Ajarkan hasilnya kepada 1 teman'],
+['Sampaikan minimal 1 pendapat di kelas atau rapat','Susun jadwal mingguan dan tandai 3 prioritas','Pimpin 1 diskusi kelompok, lalu minta masukan'],
+['Baca 1 artikel pendek berbahasa asing dan catat 10 kata','Rekam dirimu berbicara 1 menit tentang jurusanmu','Tulis 1 paragraf perkenalan profesional'],
+['Kumpulkan tugas terbaikmu dalam satu folder','Tulis peran, proses, dan hasil untuk 1 karya','Tampilkan karya itu di halaman portofolio online'],
+['Cari 3 kegiatan, lomba, atau lowongan magang yang cocok','Daftar ke 1 kegiatan','Catat pengalaman dan pelajaran setelah mengikutinya']];
+const CH=['Selesaikan 1 studi kasus kecil dalam 7 hari','7 hari tanpa terlambat mengumpulkan atau hadir','5 hari berlatih bicara 2 menit','Terbitkan 1 karya minggu ini','Hubungi 1 alumni atau kakak tingkat soal pengalaman'];
+const MBTI='INTJ INTP ENTJ ENTP INFJ INFP ENFJ ENFP ISTJ ISFJ ESTJ ESFJ ISTP ISFP ESTP ESFP'.split(' ');
+const DEMO={mbti:'INFP',name:'Dewi',demo:true,ans:[[1,2,1],[1,2,1],[2,1,1],[1,1,1],[1,0,1]],hist:[{d:'2026-11-20',s:[33,33,33,22,11]},{d:'2026-12-20',s:[44,44,44,33,22]}],peer:{who:'Rani',s:[50,75,50,25,25]},done:{},ev:[{c:3,t:'Laporan tugas praktikum'},{c:4,t:'Panitia seminar program studi'}],rem:'19:00',last:''};
+const fresh=()=>({mbti:'',theme:'',seen:false,started:false,name:'',demo:false,ans:[[],[],[],[],[]],hist:[],peer:null,done:{},ev:[],rem:'',last:''});
+let S=fresh();try{const x=JSON.parse(localStorage.getItem('msu'));if(x&&x.ans)S=x}catch(e){}
+let tmp={},note=null,only=false,page='',step=0,tab='home',cat=null,draft=null,peer=null,peerName='',confirmReset=false,msg='';
+const save=()=>{try{localStorage.setItem('msu',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mbtiSel=()=>`<select id="mb"><option value="">Belum diisi</option>${MBTI.map(m=>`<option ${S.mbti==m?'selected':''}>${m}</option>`).join('')}</select>`;
+const TUT=[['Selamat datang di MySkillUP','Kenali kemampuanmu dan tentukan mana yang dikembangkan lebih dulu. Tutorial ini hanya 4 langkah.'],['1. Nilai dirimu','Setelah tutorial ini, jawab 15 pertanyaan sesuai hal yang pernah kamu lakukan.'],['2. Baca petamu','Tab Peta menampilkan spider chart. Masukan teman bisa diminta dari Beranda.'],['3. Latih dan pantau','Centang dan simpan langkah di tab Latihan, lalu lihat perubahanmu di tab Progres. Panduan dan pengaturan ada di tombol garis tiga.']];
+const GUIDE=[['Memulai','Saat pertama masuk, isi nama dan MBTI, lihat tutorial, lalu jawab 15 pertanyaan. Untuk mencoba dulu, ketuk Lihat contoh.'],['Menilai ulang','Di Skill Saya, tab Progres, ketuk Nilai ulang kemampuan. Ubah jawaban di kategori yang berkembang, lalu ketuk Lihat peta kemampuan.'],['Membaca spider chart','Makin jauh titik dari pusat, makin tinggi skornya (0 sampai 100). Skor di bawah 34 perlu dikembangkan, 34 sampai 66 cukup, 67 ke atas kuat.'],['Meminta masukan teman','Di Beranda, ketuk Minta penilaian teman, lalu serahkan HP. Garis putus-putus di grafik adalah penilaian temanmu.'],['Latihan dan pengingat','Tab Latihan mengurutkan kategori dari skor terendah. Untuk Portofolio dan Experience, unggah bukti (gambar atau PDF). Bukti masuk arsip dan bisa dilihat, diunduh, diganti, atau dihapus. Untuk kategori lain, centang lalu ketuk Simpan latihan. Menyimpan menambah progres latihan, sedangkan skor berubah setelah dinilai ulang. Pengingat muncul di Beranda saat aplikasi dibuka setelah jam yang kamu pilih.'],['Melihat progres','Tab Progres menampilkan riwayat skor. Nilai ulang di hari lain untuk melihat perubahan. Arsip bukti ada di tab Latihan.'],['MBTI','Isi tipe MBTI dari tes yang pernah kamu ikuti. Tipe ini hanya tampil di bawah namamu dan tidak memengaruhi skor.'],['Data kamu','Data dan berkas bukti tersimpan di browser HP ini saja. Tetap simpan salinan berkas penting di tempat lain. Menghapus data browser akan menghapus riwayatmu.']];
+const sysTheme=document.documentElement.getAttribute('data-theme');
+const applyTheme=()=>{const t=S.theme||sysTheme,r=document.documentElement;t?r.setAttribute('data-theme',t):r.removeAttribute('data-theme')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tgl=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const scores=()=>S.hist.length?S.hist[S.hist.length-1].s:null;
+const order=s=>[0,1,2,3,4].sort((a,b)=>s[a]-s[b]);
+const maxed=s=>s.every(v=>v>=100);
+const DONE=`<div class="card"><h2>Semua aspek sudah 100/100</h2><p class="mute">Tidak ada prioritas latihan saat ini. Kamu bisa menilai ulang kapan saja dari tab Progres.</p></div>`;
+const level=v=>v<34?'Perlu dikembangkan':v<67?'Cukup':'Kuat';
+
+function radar(a,b){
+ const C=170,Y=145,R=95,pt=(i,v)=>{const g=-Math.PI/2+i*2*Math.PI/5;return[C+Math.cos(g)*R*v/100,Y+Math.sin(g)*R*v/100]};
+ const poly=s=>s.map((v,i)=>pt(i,v).join()).join(' ');
+ let h='<svg viewBox="0 0 340 270" role="img" aria-label="Spider chart lima kategori. Angka lengkap ada di tabel.">';
+ [25,50,75,100].forEach(v=>h+=`<polygon points="${poly([v,v,v,v,v])}" fill="none" stroke="var(--line)"/>`);
+ CAT.forEach((n,i)=>{const[x,y]=pt(i,100),[lx,ly]=pt(i,122);h+=`<line x1="${C}" y1="${Y}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly}" text-anchor="${i==0?'middle':i<3?'start':'end'}" dx="${i==1||i==2?-8:i>2?8:0}" font-size="12" font-weight="700" fill="var(--fg)">${n}<tspan x="${lx}" dx="${i==1||i==2?-8:i>2?8:0}" dy="14" font-weight="400" fill="var(--mute)">${a[i]}</tspan></text>`});
+ const draw=(s,c,dash,who)=>{h+=`<polygon points="${poly(s)}" fill="var(${c})" fill-opacity=".14" stroke="var(${c})" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/>`;s.forEach((v,i)=>{const[x,y]=pt(i,v);h+=`<circle cx="${x}" cy="${y}" r="4" fill="var(${c})" stroke="var(--card)" stroke-width="2"><title>${who} · ${CAT[i]}: ${v}</title></circle>`})};
+ draw(a,'--s1',false,'Saya');if(b)draw(b,'--s2',true,'Teman');
+ return h+'</svg>';
+}
+const key=who=>who?`<p class="mute" style="text-align:center"><span style="color:var(--s1)">●</span> Penilaian saya &nbsp; <span style="color:var(--s2)">●</span> Penilaian ${esc(who)}</p>`:'';
+const demoTag=()=>S.demo?`<div class="card row"><span class="mute">Data contoh (persona Dewi), bukan datamu.</span><button class="btn" style="width:auto" data-a="reset">Mulai sendiri</button></div>`:'';
+const empty=t=>`<h1>${t}</h1><div class="card"><p>Belum ada hasil. Isi penilaian dulu, sekitar 15 pertanyaan.</p><br><button class="btn" data-a="go" data-v="nilai">Mulai penilaian</button></div>`;
+
+const LOGO=`<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2f3192"/><path d="M7 22l6-6 4 4 8-9M19 11h6v6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MySkillUP</span></div>`;
+const ART=(()=>{const P=(i,r)=>{const g=-Math.PI/2+i*2*Math.PI/5;return(90+Math.cos(g)*r).toFixed(1)+','+(62+Math.sin(g)*r).toFixed(1)};const pg=r=>[0,1,2,3,4].map(i=>P(i,typeof r=='number'?r:r[i])).join(' ');
+return `<svg class="art" viewBox="0 0 180 118" aria-hidden="true">${[52,40,28,16].map(r=>`<polygon points="${pg(r)}" fill="none" stroke="#8f91ff"/>`).join('')}<polygon points="${pg([42,48,28,38,42])}" fill="#ffe01b" fill-opacity=".18" stroke="#ffe01b" stroke-width="2"/>${[42,48,28,38,42].map((r,i)=>{const[x,y]=P(i,r).split(',');return `<circle cx="${x}" cy="${y}" r="3" fill="#ffe01b"/>`}).join('')}<path d="M154 30v10M149 35h10M24 78v8M20 82h8M160 88v6M157 91h6" stroke="#cfd0ff"/></svg>`})();
+const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',skill:'<path d="M5 20v-7M12 20V5M19 20v-11M3 21h18"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+const segs=(n,t)=>`<div class="segs">${Array.from({length:t},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+const back=t=>t=='Pengaturan'?`<button class="link" data-a="close">‹ Kembali</button><h1>${t}</h1>`:`<button class="link" data-a="menu">‹ Pengaturan</button><div><p class="eye">Bantuan MySkillUP</p><h1>${t}</h1></div>`;
+const keys=(c,n)=>[0,1,2].map(i=>c+'-'+i).concat(n<2?['c'+c]:[]);
+const isOn=k=>k in tmp?tmp[k]:!!S.done[k];
+const TIPS={3:['Bagaimana cara menambah kemampuan portofolio?','Buat karya nyata dari tugas kuliah atau proyek kecil, lalu tulis peranmu, prosesnya, dan hasilnya. Simpan versi terbaiknya dan minta masukan supaya bisa diperbaiki.'],4:['Bagaimana cara menambah experience?','Ikuti organisasi, kepanitiaan, lomba, pelatihan, relawan, atau magang. Mulai dari satu kegiatan yang sesuai jurusan atau minatmu, lalu simpan sertifikat atau dokumentasinya.']};
+const mem=new Map();
+const idb=new Promise(ok=>{try{const r=indexedDB.open('msu-bukti',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function store(mode,fn){const db=await idb;if(!db)return null;return new Promise(ok=>{try{const t=db.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q.result===undefined?true:q.result);t.onabort=t.onerror=()=>ok(null)}catch(e){ok(null)}})}
+const getFile=async id=>mem.get(id)||await store('readonly',o=>o.get(id));
+const dropFile=id=>{mem.delete(id);store('readwrite',o=>o.delete(id))};
+const thumb=e=>!e.img?'<span class="num" aria-hidden="true">▤</span>':e.img?`<img src="${e.img}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:8px;flex:none">`:'';
+const act=(a,e,l)=>`<button class="mini ${a}" data-a="${a}" data-v="${e.i}">${l}</button>`;
+let armDel=null,note2='';
+const archive=c=>{const l=S.ev.map((e,i)=>({...e,i})).filter(e=>e.c==c).reverse();return l.map(e=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="row">${thumb(e)}<span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(e.f||e.t)}</b><br><span class="mute">${e.d?(e.up?'Diganti ':'Diunggah ')+tgl(e.d):'Contoh, tanpa berkas'}</span></span></div>
+ <div class="acts">${e.id?act('view',e,'Lihat')+act('get',e,'Unduh'):''}<label class="mini">Ganti<input type="file" class="vh" id="r${e.i}" data-swap="${e.i}" accept="image/*,application/pdf"></label>${act('del',e,armDel===e.i?'Yakin hapus?':'Hapus')}</div></div>`).join('')||'<p class="mute">Belum ada bukti.</p>'};
+const smallImg=file=>new Promise(done=>{if(!file.type.startsWith('image/'))return done('');const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const r=Math.min(1,240/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*r;cv.height=im.height*r;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);done(cv.toDataURL('image/jpeg',.7))};
+ im.onerror=()=>{URL.revokeObjectURL(u);done('')};im.src=u});
+async function addProof(c,file,i){
+ if(!/^image\/|^application\/pdf$/.test(file.type)||file.size>10e6){note={c,t:'Pakai gambar atau PDF, maksimal 10 MB.'};return render()}
+ const id='b'+Date.now(),img=await smallImg(file),ok=await store('readwrite',o=>o.put(file,id));
+ if(!ok)mem.set(id,file);
+ const e={c,id,f:file.name,t:file.name,type:file.type,img,d:today(),up:i!=null};
+ if(i!=null&&S.ev[i]){if(S.ev[i].id)dropFile(S.ev[i].id);S.ev[i]=e}else S.ev.push(e);
+ S.last=today();note={c,t:ok?(i!=null?'Bukti diganti.':'Bukti tersimpan di arsip.'):'Penyimpanan penuh atau diblokir. Bukti hanya bertahan sampai aplikasi ditutup.'};save();render()
+}
+const dl=window.claude&&window.claude.use?window.claude.use('downloads'):null;
+async function download(e){
+ const blob=await getFile(e.id);if(!blob)return say('Berkas tidak ditemukan. Tekan Ganti untuk mengunggah lagi.');
+ if(dl){const d=await dl;if(!d)return say('Unduhan tidak tersedia di tampilan ini.');try{await d.save({filename:e.f,data:blob})}catch(x){say('Unduhan dibatalkan atau gagal.')}return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=e.f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+const say=t=>{note2=t;render()};
+let shown='';
+function closeView(){if(shown)URL.revokeObjectURL(shown);shown='';document.getElementById('view').hidden=true;document.getElementById('app').inert=false;document.getElementById('nav').inert=false}
+async function view(e){
+ const blob=await getFile(e.id);if(!blob)return say('Berkas tidak ditemukan. Tekan Ganti untuk mengunggah lagi.');
+ const box=document.getElementById('view');
+ box.innerHTML=`<div class="row"><b style="min-width:0;overflow-wrap:anywhere">${esc(e.f)}</b><button class="mini" data-a="shut">Tutup</button></div><div id="doc"></div>`;
+ box.hidden=false;document.getElementById('app').inert=true;document.getElementById('nav').inert=true;box.querySelector('button').focus();
+ const doc=box.querySelector('#doc');
+ if(e.type.startsWith('image/')){shown=URL.createObjectURL(blob);const im=new Image();im.alt=e.f;im.src=shown;doc.appendChild(im);return}
+ try{const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf=await lib.getDocument({data:await blob.arrayBuffer()}).promise;
+  for(let n=1;n<=Math.min(pdf.numPages,20);n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1.5}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;doc.appendChild(cv);await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise}
+ }catch(x){doc.textContent='Pratinjau PDF tidak bisa ditampilkan. Gunakan tombol Unduh.'}
+}
+const prog=(c,n)=>{const k=keys(c,n),d=k.filter(x=>S.done[x]).length;return{d,t:k.length,html:`<div class="row mute"><span>Progres latihan</span><span>${d} dari ${k.length}</span></div><div class="bar"><i style="width:${d/k.length*100}%"></i></div>`}};
+const qnav=()=>`<button class="link" data-a="cat" data-v="">‹ Semua kategori</button><p class="crumb">Penilaian Diri / <u>${CAT[cat]}</u></p>`;
+const greet=()=>`<div><h1>Halo, ${esc(S.name||'Mahasiswa')}</h1><button class="chip" data-a="menu">${S.mbti?'MBTI: '+S.mbti:'+ Isi MBTI'}</button></div>`;
+const V={
+menu(){return `${back('Pengaturan')}
+ <div class="card"><h2>Profil</h2><label for="nm">Nama panggilan</label><input id="nm" value="${esc(S.name)}" style="margin:4px 0 10px"><label for="mb">Tipe MBTI</label>${mbtiSel()}</div>
+ <div class="card"><h2>Tampilan</h2><div class="seg">${[['','Sistem'],['light','Terang'],['dark','Gelap']].map(([k,l])=>`<button data-a="theme" data-v="${k}" aria-pressed="${S.theme==k}">${l}</button>`).join('')}</div><label for="rm">Jam pengingat latihan</label><input id="rm" type="time" value="${S.rem}"></div>
+ <button class="btn" data-a="guide">Buku panduan</button><button class="opt" data-a="tutorial">Ulangi tutorial</button>
+ <button class="opt danger" data-a="logout">Keluar</button>`},
+guide(){return `${back('Buku panduan')}<div class="card">${GUIDE.map(([t,x],i)=>`<details ${i?'':'open'}><summary>${t}</summary><p>${x}</p></details>`).join('')}</div>`},
+home(){const s=scores();
+ if(!s||S.out)return `${LOGO}<div class="card hero"><p class="eye">Peta keterampilan mahasiswa</p><h1>Kenali kemampuanmu, tahu harus mulai dari mana.</h1><p class="mute">MySkillUP memetakan lima kategori keterampilan ke dalam satu spider chart.</p>${ART}<label for="nm">Nama panggilan</label><input id="nm" placeholder="Masukkan nama panggilan" value="${esc(S.name)}" style="color:#17183a;background:#fff;margin:4px 0 10px"><label for="mb">Tipe MBTI (boleh dikosongkan)</label>${mbtiSel().replace('<select id="mb">','<select id="mb" style="color:#17183a;background:#fff;color-scheme:light;margin:4px 0 14px">')}<button class="btn sun" data-a="begin">Lanjut</button></div>${s?'':'<button class="link" data-a="demo" style="align-self:center">Lihat contoh</button>'}`;
+ const o=order(s),w=o[0],next=STEP[w].findIndex((_,i)=>!S.done[w+'-'+i]);
+ const due=S.rem&&S.last!==today()&&new Date().toTimeString().slice(0,5)>=S.rem;
+ return `${due?`<div class="card" style="border-color:var(--s2)"><b>Waktunya latihan.</b> <span class="mute">Pengingat pukul ${S.rem}.</span></div>`:''}
+ ${maxed(s)?'':`<div class="card hero"><p class="eye" style="color:#dcdcff">Prioritas pertamamu</p><div class="pri"><h1>${CAT[w]}</h1><span class="pill">${s[w]}/100</span></div><p>${w>2?TIPS[w][0]:next<0?'Semua langkah selesai. Nilai ulang untuk melihat perubahannya.':STEP[w][next]}</p><br><button class="btn sun" data-a="go" data-v="${w>2||next>=0?'latih':'nilai'}">${w>2?'Lihat caranya':next<0?'Nilai ulang':'Buka langkah'}</button></div>`}
+ <div class="card"><p class="eye">Penilaian teman</p>${S.peer?`<h2>Cek objektivitas</h2>${CAT.map((c,i)=>{const g=S.peer.s[i]-s[i];return Math.abs(g)>=20?`<p class="mute">${c}: kamu menilai diri lebih ${g>0?'rendah':'tinggi'} daripada ${esc(S.peer.who)}.</p>`:''}).join('')||'<p class="mute">Penilaianmu dekat dengan penilaian temanmu.</p>'}<button class="opt" data-a="peer" style="text-align:center;font-weight:700;color:var(--brand)">Perbarui masukan teman</button>`:`<b>Sudah sesuai belum penilaianmu?</b><p class="mute" style="margin-bottom:10px">Minta 1 teman menilaimu sebagai pembanding.</p><button class="btn" data-a="peer">Minta penilaian teman</button>`}</div>
+ <div class="card">${radar(s,S.peer&&S.peer.s)}${key(S.peer&&S.peer.who)}</div>`},
+nilai(){
+ if(cat===null){const done=i=>draft&&draft[i]?draft[i].filter(x=>x!=null).length:0,n=CAT.filter((_,i)=>done(i)==3).length;
+  return `${demoTag()}<h1>Penilaian diri</h1><p class="mute">Pilih berdasarkan hal yang benar-benar pernah kamu lakukan.</p>${S.demo?'<div class="card">Ini data contoh. Ketuk "Mulai sendiri" untuk mengisi penilaianmu.</div>':`<div class="card tint"><b>${n} dari 5 kategori selesai diisi</b>${segs(n,5)}</div>`+CAT.map((c,i)=>`<button class="opt cat" style="margin:0" data-a="cat" data-v="${i}"><span class="num">0${i+1}</span><b style="flex:1">${c}</b><span class="mute">${done(i)}/3 ${done(i)==3?'✓':'›'}</span></button>`).join('')+`<button class="btn" data-a="finish" ${n<5?'disabled style="opacity:.4"':''}>Lihat peta kemampuan (${n}/5)</button>`}`}
+ const d=draft[cat],ok=d.filter(x=>x!=null).length==3;
+ return `<h1>${CAT[cat]}</h1>${Q[cat].map((q,i)=>`<div class="card"><p class="eye">Pertanyaan 0${i+1}</p><h2>${q[0]}</h2>${q[1].map((o,j)=>`<button class="opt radio" aria-pressed="${d[i]===j}" data-a="ans" data-v="${i},${j}"><i></i><span>${o}</span></button>`).join('')}</div>`).join('')}<button class="btn" data-a="nextcat" ${ok?'':'disabled style="opacity:.4"'}>${only?'Simpan penilaian':cat<4?'Lanjut':'Selesai'}</button>`},
+peta(){const s=scores();if(!s)return empty('Peta kemampuan');const p=S.peer;
+ if(peer)return `<button class="link" data-a="cancelpeer">‹ Beranda</button><p class="eye">Penilaian teman</p><h1>Penilaian untuk ${esc(S.name||'temanmu')}</h1><p class="mute">Serahkan HP ke teman. Skala 1 (masih lemah) sampai 5 (sangat kuat).</p><div class="card"><label for="pn">Nama pemberi masukan</label><input id="pn" value="${esc(peerName)}">${CAT.map((c,i)=>`<h2 style="margin-top:14px">${c}</h2><div class="seg">${[1,2,3,4,5].map(n=>`<button aria-pressed="${peer[i]===n}" data-a="rate" data-v="${i},${n}">${n}</button>`).join('')}</div>`).join('')}<p class="mute" role="alert">${msg}</p><button class="btn" data-a="savepeer">Simpan masukan</button></div><button class="opt" data-a="cancelpeer">Batal</button>`;
+ return `${demoTag()}<h1>Peta kemampuan</h1><div class="card">${radar(s,p&&p.s)}${key(p&&p.who)}
+ <table><tr><th>Kategori</th><th>Saya</th>${p?'<th>Teman</th><th>Selisih</th>':''}</tr>${CAT.map((c,i)=>`<tr><td>${c}</td><td>${s[i]}</td>${p?`<td>${p.s[i]}</td><td>${p.s[i]-s[i]>0?'+':''}${p.s[i]-s[i]}</td>`:''}</tr>`).join('')}</table></div>
+ ${maxed(s)?'':`<div class="card"><h2>Urutan yang perlu dikembangkan</h2>${order(s).map((i,n)=>`<div style="margin-top:10px"><div class="row"><span>${n+1}. ${CAT[i]}</span><span class="mute">${level(s[i])}</span></div><div class="bar"><i style="width:${s[i]}%"></i></div></div>`).join('')}</div>`}`},
+latih(){const s=scores();if(!s)return empty('Jalur belajar');
+ if(maxed(s))return `${demoTag()}<h1>Jalur belajar</h1>${DONE}${[3,4].map(c=>`<div class="card"><h2>Arsip bukti ${CAT[c]}</h2><label class="btn up">＋ Tambah bukti<input type="file" class="vh" id="u${c}" data-up="${c}" accept="image/*,application/pdf"></label><p class="mute" role="status" style="margin:8px 0">${note&&note.c==c?note.t:''}</p>${archive(c)}</div>`).join('')}`;
+ return `${demoTag()}<h1>Jalur belajar</h1><p class="mute">Diurutkan dari skor terendah.</p>
+ <div class="card"><h2>Pengingat harian</h2><label for="rm" class="mute">Muncul di beranda saat aplikasi dibuka setelah jam ini.</label><input id="rm" type="time" value="${S.rem}"></div>
+ ${order(s).map((c,n)=>{if(c>2){const m=S.ev.filter(e=>e.c==c).length;return `<div class="card"><div class="row" style="margin-bottom:8px"><span class="num">0${n+1}</span><h2 style="flex:1;margin:0">${CAT[c]}</h2><b style="color:var(--brand);font-size:13px">${s[c]}/100</b></div><p><b>${TIPS[c][0]}</b></p><p>${TIPS[c][1]}</p><br><label class="btn up">＋ Tambah bukti ${CAT[c].toLowerCase()}<input type="file" class="vh" id="u${c}" data-up="${c}" accept="image/*,application/pdf"></label><p class="mute" role="status" style="margin:8px 0">${note&&note.c==c?note.t:''}</p><h2>Arsip bukti (${m})</h2>${archive(c)}${m?`<button class="opt" data-a="retake" data-v="${c}">Nilai ulang ${CAT[c]}</button>`:''}</div>`}
+ const p=prog(c,n),dirty=keys(c,n).some(k=>isOn(k)!=!!S.done[k]);return `<div class="card"><div class="row" style="margin-bottom:8px"><span class="num">0${n+1}</span><h2 style="flex:1;margin:0">${CAT[c]}</h2><b style="color:var(--brand);font-size:13px">${s[c]}/100</b></div>${p.html}${keys(c,n).map((k,i)=>`<label class="check" style="${i?'':'margin-top:10px'}"><input type="checkbox" id="k${k}" data-k="${k}" ${isOn(k)?'checked':''}><span>${k[0]=='c'?'<b>Tantangan:</b> '+CH[c]:STEP[c][i]}</span></label>`).join('')}
+ <p class="mute" role="status">${dirty?'Ada perubahan yang belum disimpan.':note&&note.c==c?note.t:''}</p>
+ <button class="btn" data-a="savetrain" data-v="${c},${n}" ${dirty?'':'disabled style="opacity:.45"'}>Simpan latihan</button>
+ ${p.d==p.t&&!dirty?`<p style="margin:10px 0 0">Semua latihan selesai. Cek apakah kemampuanmu ikut naik.</p><button class="opt" data-a="retake" data-v="${c}">Nilai ulang ${CAT[c]}</button>`:''}</div>`}).join('')}`},
+progres(){const h=S.hist,n=Object.values(S.done).filter(Boolean).length;if(!h.length)return empty('Progres');
+ const a=h[0].s,b=h[h.length-1].s;
+ return `${demoTag()}<h1>Progres</h1><div class="card"><h2>${maxed(b)?'Semua aspek sudah 100/100':`<span class="pill">${n}</span> langkah dan tantangan selesai`}</h2><table><tr><th>Kategori</th><th>Awal</th><th>Kini</th><th>Ubah</th></tr>${CAT.map((c,i)=>`<tr><td>${c}</td><td>${a[i]}</td><td>${b[i]}</td><td class="${b[i]>a[i]?'up-green':''}">${b[i]>a[i]?'+':''}${b[i]-a[i]}</td></tr>`).join('')}</table></div>
+ ${maxed(b)?'':`<div class="card"><h2>Progres latihan</h2><p class="mute">Latihan yang tersimpan. Skor hanya berubah lewat penilaian ulang.</p>${order(b).filter(c=>c<3).map((c,n)=>`<div style="margin-top:10px"><b>${CAT[c]}</b>${prog(c,order(b).indexOf(c)).html}</div>`).join('')}</div>`}
+ ${maxed(b)?'<button class="btn" disabled style="opacity:.45;cursor:default">✓ Kemampuan sudah maksimal</button>':'<button class="btn" data-a="go" data-v="nilai">Nilai ulang kemampuan</button>'}
+ <div class="card"><h2>Riwayat penilaian</h2>${h.slice().reverse().map(x=>{const m=Math.round(x.s.reduce((p,q)=>p+q)/5);return `<div style="margin-top:8px"><div class="row"><span>${tgl(x.d)}</span><span class="mute">rata-rata ${m}</span></div><div class="bar"><i style="width:${m}%"></i></div></div>`}).join('')}</div>
+ <div class="card"><h2>Arsip bukti</h2><p class="mute">${[3,4].map(c=>CAT[c]+': '+S.ev.filter(e=>e.c==c).length).join(' · ')}</p><button class="opt" data-a="go" data-v="latih">Buka arsip di tab Latihan</button></div>
+ <button class="opt danger" data-a="reset">${confirmReset?'Ketuk sekali lagi untuk menghapus semua data':'Hapus semua data'}</button>`}};
+
+const SUB=[['peta','Peta'],['latih','Latihan'],['progres','Progres']];
+let lastSub='peta';
+function render(top){
+ const first=!S.demo&&!S.hist.length,out=!!S.out;
+ if(first){page='';peer=null;only=false;if(S.started){tab='nilai';startDraft()}else tab='home'}
+ document.getElementById('nav').hidden=first||out||!!page||!!peer;
+ if(out){page='';peer=null;tab='home'}
+ if(tab!='home'&&tab!='nilai')lastSub=tab;
+ const note3=note2?`<div class="card" role="alert">${esc(note2)}</div>`:'';note2='';
+ const sub=first||page||tab=='home'||peer?'':`<div class="sub" role="group" aria-label="Bagian Skill Saya">${SUB.map(([k,l])=>`<button data-a="go" data-v="${k}" ${k==tab?'aria-current="page"':''}>${l}</button>`).join('')}</div>`;
+ applyTheme();
+ const head=out||page||peer||(first&&tab=='home')?'':first||tab=='nilai'?LOGO:`<div class="top">${LOGO}<button class="burger" data-a="menu" aria-label="Menu pengaturan">☰</button></div>`;
+ const top1=head===LOGO?LOGO+(!page&&tab=='nilai'&&cat!==null?qnav():''):head?head+(tab=='home'?'':sub):'';
+ document.getElementById('app').innerHTML=(top1?`<div class="stick">${top1}</div>`:head+sub)+(tab=='home'&&!page&&!peer&&head&&head!==LOGO&&scores()?demoTag()+greet():'')+note3+(peer?V.peta():V[page||tab]());
+ const tut=document.getElementById('tut'),on=!S.seen&&(S.started||!first);tut.hidden=!on;
+ document.getElementById('app').inert=on;document.getElementById('nav').inert=on;
+ if(on){tut.innerHTML=`<div>${LOGO.replace('class="logo"','class="logo" style="color:#fff"')}<div class="banner"><p class="eye">Panduan aplikasi</p><h1>Petakan skill-mu.</h1>${ART}<p>Baca panduan berikut untuk mengerti alur penggunaan aplikasi.</p></div><div class="card"><p class="eye">${step+1} dari ${TUT.length}</p>${segs(step+1,TUT.length).replace(/class="on"/g,'class="on"')}<h1 id="tt" style="margin:12px 0 8px">${TUT[step][0]}</h1><p class="mute" style="margin-bottom:14px">${TUT[step][1]}</p><button class="btn" data-a="tnext">${step<TUT.length-1?'Lanjut':S.hist.length?'Selesai':'Mulai penilaian'}</button><button class="opt" data-a="tskip" style="text-align:center;font-weight:700;color:var(--brand)">Lewati</button></div></div>`;tut.querySelector('.btn').focus()}
+ const main=(k,l,on)=>`<button data-a="${k=='home'?'go':'skill'}" data-v="${k}" ${on?'aria-current="page"':''}>${icon(k)}${l}</button>`;
+ document.getElementById('nav').innerHTML=main('home','Beranda',tab=='home')+main('skill','Skill Saya',tab!='home');
+ if(top)scrollTo(0,0);
+}
+const startDraft=()=>{if(!draft)draft=S.ans.map(a=>a.slice())};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,v=t.dataset.v;let top=false;
+ if(a=='shut')return closeView();
+ if(a=='view')return view(S.ev[+v]);
+ if(a=='get')return download(S.ev[+v]);
+ if(a!='del')armDel=null;
+ if(a=='reset'&&confirmReset&&!S.demo){mem.clear();store('readwrite',o=>o.clear())}
+ if(a!='reset')confirmReset=false;
+ if(only&&['go','skill','cat','menu'].includes(a)){only=false;draft=null;if(a=='cat')startDraft()}
+ if(a!='savetrain')note=null;
+ if(a=='demo'||a=='reset')tmp={};
+ if(a=='menu'){page='menu';peer=null;top=true}
+ if(a=='guide'){page='guide';top=true}
+ if(a=='close'){page='';top=true}
+ if(a=='theme')S.theme=v;
+ if(a=='tutorial'){S.seen=false;step=0;page='';tab='home';top=true}
+ if(a=='tnext'){if(step<TUT.length-1)step++;else S.seen=true}
+ if(a=='tskip')S.seen=true;
+ if(a=='begin'){if(S.out){S.out=false;tab='home'}else{S.started=true;startDraft();cat=null}top=true}
+ if(a=='logout'){S.out=true;page='';tab='home';peer=null;top=true}
+ if(a=='go'||a=='skill')page='';
+ if(a=='skill'){tab=lastSub;cat=null;peer=null;top=true;startDraft()}
+ if(a=='go'){tab=v;cat=null;peer=null;top=true;if(v=='nilai')startDraft()}
+ if(a=='demo'){S={...JSON.parse(JSON.stringify(DEMO)),theme:S.theme,seen:true};draft=null;top=true}
+ if(a=='reset'){if(S.demo||confirmReset){S={...fresh(),theme:S.theme,seen:S.demo};step=0;page='';draft=null;tab='home';confirmReset=false;top=true}else confirmReset=true}
+ if(a=='cat'){startDraft();cat=v===''?null:+v;top=true}
+ if(a=='ans'){const[i,j]=v.split(',').map(Number);draft[cat][i]=j}
+ if(a=='nextcat'&&!only){cat=null;top=true}
+ if(a=='savetrain'){const[c,n]=v.split(',').map(Number);keys(c,n).forEach(k=>{if(k in tmp){S.done[k]=tmp[k];delete tmp[k]}});S.last=today();note={c,t:`Latihan tersimpan. ${CAT[c]} ${prog(c,n).d} dari ${prog(c,n).t} selesai.`}}
+ if(a=='retake'){draft=S.ans.map(x=>x.slice());draft[+v]=[];cat=+v;only=true;tab='nilai';top=true}
+ if(a=='finish'||(a=='nextcat'&&only)){only=false;S.ans=draft.map(x=>x.slice());const s=S.ans.map(x=>Math.round(x.reduce((p,q)=>p+q,0)/9*100)),d=today();const l=S.hist[S.hist.length-1];if(!l||l.s.join()!=s.join()||l.d!=d)S.hist=S.hist.concat({d,s});draft=null;tab=S.hist.length>1?'peta':'home';cat=null;top=true}
+ if(a=='noinvite')S.noInvite=true;
+ if(a=='peer'||a=='invite'){peer=[];peerName='';msg='';top=true}
+ if(a=='cancelpeer'){peer=null;top=true}
+ if(a=='rate'){const[i,n]=v.split(',').map(Number);peer[i]=n}
+ if(a=='savepeer'){if(!peerName.trim()||peer.filter(Boolean).length<5)msg='Isi nama dan nilai kelima kategori.';else{S.peer={who:peerName.trim(),s:peer.map(n=>(n-1)*25)};peer=null;top=true}}
+ if(a=='add'){const x=document.getElementById('et').value.trim();if(x)S.ev.push({t:x,c:+document.getElementById('ec').value})}
+ if(a=='del'){if(armDel===+v){const e=S.ev[+v];if(e.id)dropFile(e.id);S.ev.splice(+v,1);armDel=null}else armDel=+v}
+ save();render(top)});
+document.addEventListener('input',e=>{if(e.target.id=='nm'){S.name=e.target.value;save()}if(e.target.id=='pn')peerName=e.target.value});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up){if(t.files[0])addProof(+t.dataset.up,t.files[0]);return}if(t.dataset.swap){const i=+t.dataset.swap;if(t.files[0])addProof(S.ev[i].c,t.files[0],i);return}if(t.dataset.k){tmp[t.dataset.k]=t.checked;note=null;render();document.getElementById(t.id).focus({preventScroll:true})}if(t.id=='rm'){S.rem=t.value;save()}if(t.id=='mb'){S.mbti=t.value;save();if(page)render()}});
+render();
+</script>
+</body></html>
