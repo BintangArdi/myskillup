@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style><title>MySkillUP</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f3192"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"></head><body>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style><title>MySkillUP</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f3f3fb"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"></head><body>
 
 <meta name="claude:search" content="MySkillUP adalah aplikasi mobile pemetaan keterampilan mahasiswa. Pengguna menilai diri pada lima kategori, melihat spider chart, meminta masukan teman, menjalankan langkah latihan, dan memantau progres.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -86,6 +86,8 @@ details:first-of-type{border-top:0}
 .stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);display:flex;flex-direction:column;gap:12px;margin-top:-16px;padding-block:16px 8px}
 .stick .sub{position:static}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+html{background:var(--bg)}
+html,body{overscroll-behavior-y:none}
 </style>
 <main id="app"></main>
 <nav id="nav"></nav>
@@ -265,6 +267,7 @@ function render(top){
  document.getElementById('app').innerHTML=(top1?`<div class="stick">${top1}</div>`:head+sub)+(tab=='home'&&!page&&!peer&&head&&head!==LOGO&&scores()?demoTag()+greet():'')+note3+(peer?V.peta():V[page||tab]());
  const tut=document.getElementById('tut'),on=!S.seen&&(S.started||!first);tut.hidden=!on;
  document.getElementById('app').inert=on;document.getElementById('nav').inert=on;
+ document.querySelector('meta[name=theme-color]').content=on?'#20226b':getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
  if(on){tut.innerHTML=`<div>${LOGO.replace('class="logo"','class="logo" style="color:#fff"')}<div class="banner"><p class="eye">Panduan aplikasi</p><h1>Petakan skill-mu.</h1>${ART}<p>Baca panduan berikut untuk mengerti alur penggunaan aplikasi.</p></div><div class="card"><p class="eye">${step+1} dari ${TUT.length}</p>${segs(step+1,TUT.length).replace(/class="on"/g,'class="on"')}<h1 id="tt" style="margin:12px 0 8px">${TUT[step][0]}</h1><p class="mute" style="margin-bottom:14px">${TUT[step][1]}</p><button class="btn" data-a="tnext">${step<TUT.length-1?'Lanjut':S.hist.length?'Selesai':'Mulai penilaian'}</button><button class="opt" data-a="tskip" style="text-align:center;font-weight:700;color:var(--brand)">Lewati</button></div></div>`;tut.querySelector('.btn').focus()}
  const main=(k,l,on)=>`<button data-a="${k=='home'?'go':'skill'}" data-v="${k}" ${on?'aria-current="page"':''}>${icon(k)}${l}</button>`;
  document.getElementById('nav').innerHTML=main('home','Beranda',tab=='home')+main('skill','Skill Saya',tab!='home');
@@ -311,6 +314,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  save();render(top)});
 document.addEventListener('input',e=>{if(e.target.id=='nm'){S.name=e.target.value;save()}if(e.target.id=='pn')peerName=e.target.value});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up){if(t.files[0])addProof(+t.dataset.up,t.files[0]);return}if(t.dataset.swap){const i=+t.dataset.swap;if(t.files[0])addProof(S.ev[i].c,t.files[0],i);return}if(t.dataset.k){tmp[t.dataset.k]=t.checked;note=null;render();document.getElementById(t.id).focus({preventScroll:true})}if(t.id=='rm'){S.rem=t.value;save()}if(t.id=='mb'){S.mbti=t.value;save();if(page)render()}});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>render());
 render();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
