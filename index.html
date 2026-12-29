@@ -1,5 +1,5 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MySkillUP</title><meta name="theme-color" content="#2f3192"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>body{margin:0}</style></head><body>
-<title>MySkillUP</title>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style><title>MySkillUP</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f3192"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"></head><body>
+
 <meta name="claude:search" content="MySkillUP adalah aplikasi mobile pemetaan keterampilan mahasiswa. Pengguna menilai diri pada lima kategori, melihat spider chart, meminta masukan teman, menjalankan langkah latihan, dan memantau progres.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
@@ -143,7 +143,7 @@ function radar(a,b){
  let h='<svg viewBox="0 0 340 270" role="img" aria-label="Spider chart lima kategori. Angka lengkap ada di tabel.">';
  [25,50,75,100].forEach(v=>h+=`<polygon points="${poly([v,v,v,v,v])}" fill="none" stroke="var(--line)"/>`);
  CAT.forEach((n,i)=>{const[x,y]=pt(i,100),[lx,ly]=pt(i,122);h+=`<line x1="${C}" y1="${Y}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly}" text-anchor="${i==0?'middle':i<3?'start':'end'}" dx="${i==1||i==2?-8:i>2?8:0}" font-size="12" font-weight="700" fill="var(--fg)">${n}<tspan x="${lx}" dx="${i==1||i==2?-8:i>2?8:0}" dy="14" font-weight="400" fill="var(--mute)">${a[i]}</tspan></text>`});
- const draw=(s,c,dash,who)=>{h+=`<polygon points="${poly(s)}" fill="var(${c})" fill-opacity=".14" stroke="var(${c})" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/>`;s.forEach((v,i)=>{const[x,y]=pt(i,v);h+=`<circle cx="${x}" cy="${y}" r="4" fill="var(${c})" stroke="var(--card)" stroke-width="2"><title>${who} · ${CAT[i]}: ${v}</title></circle>`})};
+ const draw=(s,c,dash,who)=>{h+=`<polygon points="${poly(s)}" fill="var(${c})" fill-opacity=".14" stroke="var(${c})" stroke-width="2" ${dash?'stroke-dasharray="6 4"':''}/>`;s.forEach((v,i)=>{const[x,y]=pt(i,v);h+=`<circle cx="${x}" cy="${y}" r="4" fill="var(${c})" stroke="var(--card)" stroke-width="2"></circle>`})};
  draw(a,'--s1',false,'Saya');if(b)draw(b,'--s2',true,'Teman');
  return h+'</svg>';
 }
@@ -313,4 +313,4 @@ document.addEventListener('input',e=>{if(e.target.id=='nm'){S.name=e.target.valu
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up){if(t.files[0])addProof(+t.dataset.up,t.files[0]);return}if(t.dataset.swap){const i=+t.dataset.swap;if(t.files[0])addProof(S.ev[i].c,t.files[0],i);return}if(t.dataset.k){tmp[t.dataset.k]=t.checked;note=null;render();document.getElementById(t.id).focus({preventScroll:true})}if(t.id=='rm'){S.rem=t.value;save()}if(t.id=='mb'){S.mbti=t.value;save();if(page)render()}});
 render();
 </script>
-</body></html>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
